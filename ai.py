@@ -176,15 +176,21 @@ from sklearn.neighbors import NearestNeighbors
 from groq import Groq
 from sentence_transformers import SentenceTransformer
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
+groq_api_key = os.getenv("GROQ_API_KEY")
 
 # First Streamlit command (must be first)
 st.set_page_config(page_title="T.A.S AI", page_icon="🤖")
 
-# --- INITIALIZATION ---
-# Automatically looks for the GROQ_API_KEY environment variable
-client = Groq()
+# Define the static PDF filename
+PDF_PATH = "Fall 2025 Course Schedule PDF (3).pdf"
+MODEL_NAME = "openai/gpt-oss-120b"
 
-# Cache the local embedding model so it only loads once into memory
+# --- INITIALIZATION ---
+client = Groq(api_key=groq_api_key)
+
 @st.cache_resource
 def load_embedding_model():
     return SentenceTransformer("all-MiniLM-L6-v2")

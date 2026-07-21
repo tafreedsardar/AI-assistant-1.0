@@ -1,7 +1,6 @@
-from PyPDF2 import PdfReader
+import fitz
 
-reader = PdfReader("Fall 2025 Course Schedule PDF (3).pdf")
-number_of_pages = len(reader.pages)
-page = reader.pages[28]
-text = page.extract_text()
+doc = fitz.open("FP3_ Final Project Complexity Analysis (1).pdf")
+page = doc[2]
+text = page.get_text()
 print(text)
